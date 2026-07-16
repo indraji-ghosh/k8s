@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: fullstack-project
+  namespace: argocd
+spec:
+  description: Project for the fullstack Kubernetes CI/CD demo application
+  sourceRepos:
+    - https://github.com/<YOUR_GITHUB_USERNAME>/k8s-cicd-project.git
+  destinations:
+    - namespace: fullstack-app
+      server: https://kubernetes.default.svc
+    - namespace: fullstack-app-dev
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  roles:
+    - name: readonly
+      description: Read-only access to the project
+      policies:
+        - p, proj:fullstack-project:readonly, applications, get, fullstack-project/*, allow
